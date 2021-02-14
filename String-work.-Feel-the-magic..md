@@ -1,7 +1,7 @@
 # 1. String formatting
 ---
 
-**Coloring**
+## **Coloring**
 
 *NOTE: The HEX ColorType will translate MC color codes as-well as HEX.*
   - Static use, codename : "The Static Abuser";
@@ -12,7 +12,7 @@ StringUtils.translate(String text) // <-- Return's color translated string. Auto
 ```JAVA
 new ColoredString(String text, ColorType type).toString(); // Valid color types : {ColoredString.ColorType.MC, ColoredString.ColorType.HEX}
 ```
-**Components**
+## **Components**
   - Instantiation : 
 ```JAVA
 new ColoredString(String text, ColorType.MC_COMPONENT).toComponent(); // Fills and colors a text component body.
@@ -31,14 +31,14 @@ TextLib.getInstance().{textHoverable, textRunnable, textSuggestable} // Create a
 ---
 # 2. Regex matching
 ---
-**Case Insensitive string regex**
+## **Case Insensitive string regex**
 ```JAVA
 StringUtils.containsIgnoreCase(String context, String target) // Check if a string contains the same character set regardless of case sensitivity.
 ```
 ---
 # 3. List pagination
 ---
-**Non-sorted Colored List**
+## **Non-sorted Colored List**
   - Normal : 
 ```JAVA
 PaginatedAssortment menu = new PaginatedAssortment(Player p, Collection<String> yourList); // Create a new paginated instance then proceed editing
@@ -61,7 +61,7 @@ menu.setNavigateCommand("yourcommandhere"); // Assign the command to be ran upon
 menu.setLinesPerPage(10); // Set the max amount of lines to be displayed per page (Ignoring border,title and navigation)
 menu.export(1); // Send the configured list to the player @ a specific page.
 ```
-**Sorted Colored List**
+## **Sorted Colored List**
   - Double & Long : 
 ```JAVA
 PaginatedAssortment menu = new PaginatedAssortment(Player p, Map<String, Long> longMap?orNull, Map<String, Double> doubleMap?orNull); // Create a new paginated instance then proceed editing 
