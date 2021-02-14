@@ -69,7 +69,7 @@ if (Bukkit.getVersion().contains("1.16")) { // Extra check to include in-line HE
 menu.setListTitle("&7&m------------&7&l[&6&oTop Blah&7&l]&7&m------------"); // Set the list title
 menu.setNormalText(""); // Assign text to the component that is first and is NOT interactable.
 menu.setHoverText(" &#787674# &#0eaccc&l" + "%s" + " &#00fffb&o" + "%s" + " &#787674: &#ff7700&l" + "%s"); // Assign the format to the hoverable text that IS interactable. The format goes in order. First %s is placement in # second %s is the placeholder and the third %s is the amount.
-menu.setHoverTextMessage("&6" + "%s" + " &a&oplaces &7#&6" + "%s" + "&a&o on page " + "%s" + "."); // The same format ordering applies here as it does for the hover text formatting ^
+menu.setHoverTextMessage("&6" + "%s" + " &a&oplaces &7#&6" + "%s" + "&a&o on page " + "%s" + "."); // The first %s in the ordering here is the entry, second is the placement and third is the page number.
 menu.setListBorder("&7&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"); // Assign a border for the navigation seperation.
 } else {
 menu.setListTitle("&7&m------------&7&l[&6&oTop Blah&7&l]&7&m------------");
@@ -79,8 +79,8 @@ menu.setHoverTextMessage("&6" + "%s" + " &a&oplaces &7#&6" + "%s" + "&a&o on pag
 menu.setListBorder("&7&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬");
 }
 menu.setLinesPerPage(10);
-menu.setNavigateCommand("c top");
-menu.setCommandToRun("c info %s");
-menu.exportSorted(PaginatedAssortment.MapType.DOUBLE, page);
+menu.setNavigateCommand("yourcommandhere top");
+menu.setCommandToRun("yourcommandhere %s");
+menu.exportSorted(PaginatedAssortment.MapType.DOUBLE/LONG, page);
 ```
 ---
