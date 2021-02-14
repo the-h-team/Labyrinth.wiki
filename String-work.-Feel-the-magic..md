@@ -18,15 +18,15 @@ new ColoredString(String text, ColorType type).toString(); // Valid color types 
 new ColoredString(String text, ColorType.MC_COMPONENT).toComponent(); // Fills and colors a text component body.
 ```
 ```JAVA
-new Text().{textSuggestable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Accepts HEX)
+new Text().{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Accepts HEX)
 ```
   - Pre-1.15 : 
 ```JAVA
-Text_R2.{textSuggestable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Doesn't accept HEX)
+Text_R2.{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Doesn't accept HEX)
 ```
   - Universal : 
 ```JAVA
-TextLib.getInstance().{textSuggestable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (HEX support automatically applied)
+TextLib.getInstance().{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (HEX support automatically applied)
 ```
 ---
 # 2. Regex matching
