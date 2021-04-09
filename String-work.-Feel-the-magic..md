@@ -18,11 +18,11 @@ new ColoredString(String text, ColorType type).toString(); // Valid color types 
 new ColoredString(String text, ColorType.MC_COMPONENT).toComponent(); // Fills and colors a text component body.
 ```
 ```JAVA
-new Text().{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Accepts HEX)
+new NewComponent().{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Accepts HEX)
 ```
   - Pre-1.15 : 
 ```JAVA
-Text_R2.{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Doesn't accept HEX)
+new OldComponent().{textHoverable, textRunnable, textSuggestable} // Create an action written TextComponent automatically color translated. (Doesn't accept HEX)
 ```
   - Universal : 
 ```JAVA
@@ -33,7 +33,7 @@ TextLib.getInstance().{textHoverable, textRunnable, textSuggestable} // Create a
 ---
 ## **Case Insensitive string regex**
 ```JAVA
-StringUtils.containsIgnoreCase(String context, String target) // Check if a string contains the same character set regardless of case sensitivity.
+StringUtils.use(String context).containsIgnoreCase(String target) // Check if a string contains the same character set regardless of case sensitivity.
 ```
 ---
 # 3. List pagination
@@ -59,7 +59,7 @@ menu.setListBorder("▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
 players.setCommandToRun("yourcommandhere %s"); // Assign a command to perform when an entry is clicked. %s is the entry clicked.
 menu.setNavigateCommand("yourcommandhere"); // Assign the command to be ran upon navigation, page number automatically assigned. Ex. '"help" *-->* /help #pageNum'
 menu.setLinesPerPage(10); // Set the max amount of lines to be displayed per page (Ignoring border,title and navigation)
-menu.export(1); // Send the configured list to the player @ a specific page.
+menu.exportFancy(1); // Send the configured list to the player @ a specific page.
 ```
 ## **Sorted Colored List**
   - Double & Long : 
