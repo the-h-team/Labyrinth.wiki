@@ -6,7 +6,7 @@
 *NOTE: The HEX ColorType will translate MC color codes as-well as HEX.*
   - Static use, codename : "The Static Abuser";
 ```JAVA
-StringUtils.translate(String text) // <-- Return's color translated string. Automatically implements HEX support.
+StringUtils.use(String text).translate() // <-- Return's color translated string. Automatically implements HEX support.
 ```
   - Instantiation : 
 ```JAVA
