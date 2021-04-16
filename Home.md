@@ -28,4 +28,4 @@ _API Table of Contents_:
   - [Cooldown Interface](https://github.com/the-h-team/Labyrinth/wiki/Cooldowns)
   - [Custom ID Generation]()
   - [Unique ID Object]()
-  - [Task Scheduling]()
+  - [Task Scheduling](https://github.com/the-h-team/Labyrinth/wiki/Task-Scheduling)
