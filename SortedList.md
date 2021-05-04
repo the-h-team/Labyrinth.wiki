@@ -1,16 +1,14 @@
 ```JAVA
-Map<OfflinePlayer, Long> playerLongMap = new HashMap<>();
-		for (OfflinePlayer op : Bukkit.getOfflinePlayers()) {
-			playerLongMap.put(op, op.getLastPlayed());
-		}
 		SortedList<OfflinePlayer> list = new SortedList<OfflinePlayer>()
 				.forLong(playerLongMap)
 				.compare((o1, o2) -> Long.compare(o2.getLastPlayed(), o1.getLastPlayed()))
 				.limit(10)
 				.start((page, max) -> {
 					e.getPlayer().sendMessage("--------------------");
-				})
-				.finish((page, max) -> {
+				});
+		
+				// Setup the chat button for next and back
+				list.finish((page, max) -> {
 					e.getPlayer().sendMessage("--------------------");
 					TextLib lib = TextLib.getInstance();
 					int next = page + 1;
@@ -34,5 +32,6 @@ Map<OfflinePlayer, Long> playerLongMap = new HashMap<>();
 				.decorate((object, page, max, placement, d, l) -> {
 					e.getPlayer().sendMessage(object.getName() + " last played " + new Date(l).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().toString());
 				});
+		// Initialize and grab the sorted page.		
 		list.get(1);
 ```
