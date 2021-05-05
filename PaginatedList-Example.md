@@ -1,16 +1,12 @@
 ```JAVA
-			Map<OfflinePlayer, Long> log = new HashMap<>();
-			for (OfflinePlayer op : Bukkit.getOfflinePlayers()) {
-				log.put(op, op.getLastPlayed());
-			}
-			PaginatedList<OfflinePlayer> t = new PaginatedList<OfflinePlayer>()
-					.forLong(log)
+			List<OfflinePlayer> list = new LinkedList<>();
+			Collections.addAll(list, Bukkit.getOfflinePlayers());
+			PaginatedList<OfflinePlayer> t = new PaginatedList<>(list)
 					.limit(10)
-					.compare((o1, o2) -> Long.compare(o2.getLastPlayed(), o1.getLastPlayed()));
-
-			t.start((page, max) -> {
-				p.sendMessage("--------------------");
-			});
+					.compare((o1, o2) -> Long.compare(o2.getLastPlayed(), o1.getLastPlayed()))
+					.start((page, max) -> {
+						p.sendMessage("--------------------");
+					});
 
 			t.finish((page, max) -> {
 				p.sendMessage("--------------------");
@@ -57,18 +53,13 @@
 					}).toReal());
 					p.spigot().sendMessage(toSend.toArray(new BaseComponent[0]));
 				}
-			});
-
-			t.decorate((player, page, max, placement, d, l) -> {
-				//PlayerWrapper wrapper = PlayerWrapper.get(player.getUniqueId());
+			}).decorate((player, page, max, placement) -> {
 				if (player == null) {
 					send(p, "Value is null");
 				} else {
-					send(p, "&7#&f" + placement + " &6" + player.getName() + " &f&l: &e" + new Date(l).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().toString());
+					send(p, "&7#&f" + placement + " &6" + player.getName() + " &f&l: &e" + new Date(player.getLastPlayed()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().toString());
 				}
-			});
-
-			t.get(1);
+			}).get(1);
 ```
 
 The above example will provide you with this layout.
