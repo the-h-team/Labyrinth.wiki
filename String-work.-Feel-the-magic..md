@@ -74,7 +74,90 @@ public class TestClass {
 **Custom ID generation**
 
 ```JAVA
+public abstract class CustomID {
 
+	/**
+	 * The maximum length without separation (-) the id can be
+	 */
+	private static final int LENGTH = 12;
+
+	private final String id;
+
+	protected CustomID(String id) {
+		this.id = id;
+	}
+
+	protected CustomID() {
+		this.id = StringUtils.use("SADBHJKU234875").generateID(LENGTH);
+		// Utilize the utility to generate a random id with the given pattern and length.
+	}
+
+	/**
+	 * @return A default implementation of our custom id.
+	 */
+	public static CustomID randomID() {
+		return new DefaultImpl();
+	}
+
+	/**
+	 * Try to convert a target string into an encapsulated custom id
+	 *
+	 * @param test the string to try to convert.
+	 * @return A custom id object or null if the prerequisites don't match
+	 */
+	public static CustomID fromString(String test) {
+
+		if (test.replace("-", "").length() > LENGTH) {
+			throw new IllegalArgumentException("The id given does not match the length requirements for our id.");
+		}
+
+		if (!StringUtils.use(test.replace("-", "")).containsIgnoreCase(Pattern.quote("SADBHJKU234875"))) {
+			throw new IllegalArgumentException("The id given does not match the regex requirements for our id.");
+		}
+		return new DefaultImpl(test);
+
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (!(o instanceof CustomID)) return false;
+		CustomID customID = (CustomID) o;
+		return id.equals(customID.id);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id);
+	}
+
+	/**
+	 * @return The id we have generated converted into its string form.
+	 */
+	@Override
+	public String toString() {
+		if (!id.contains("-")) {
+			StringBuilder sb = new StringBuilder(id);
+			sb.insert(4, '-');
+			sb.insert(9, '-');
+			return sb.toString().endsWith("-") ? sb.substring(0, sb.length() - 1) : sb.toString();
+		}
+		return id;
+	}
+
+	public static final class DefaultImpl extends CustomID {
+
+		protected DefaultImpl(String test) {
+			super(test);
+		}
+
+		protected DefaultImpl() {
+			super();
+		}
+
+	}
+
+}
 ```
 
 ---
