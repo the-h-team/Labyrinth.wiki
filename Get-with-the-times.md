@@ -51,4 +51,31 @@ public final class ExamplePlugin extends BukkitCommand {
 	}
 ```
 
+## Time difference. (TimeWatch)
+```JAVA
+public class TestClass {
+
+	private final Date date;
+	
+	public TestClass() {
+		this.date = new Date(System.nanoTime());
+	}
+	
+	public boolean isBetween(TimeUnit unit, long time) {
+		return TimeWatch.start(date.getTime()).hasElapsed(unit, time);
+	}
+
+}
+```
+
+```JAVA
+	public void t() {
+		TestClass c = new TestClass();
+		if (c.isBetween(TimeUnit.SECONDS, 5)) {
+			JavaPlugin pl = JavaPlugin.getProvidingPlugin(getClass());
+			pl.getLogger().info("- Yo! The time is correct, were spot on.");
+		}
+	}
+```
+
 **Utility** "TimeUtils.java"
