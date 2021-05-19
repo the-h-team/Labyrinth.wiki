@@ -71,4 +71,10 @@ public class TestClass {
 }
 ```
 
+**Custom ID generation**
+
+```JAVA
+
+```
+
 ---
