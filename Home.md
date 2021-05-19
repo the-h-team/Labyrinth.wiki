@@ -10,7 +10,7 @@ _API Table of Contents_:
   - [Automatic Command Pickup]()
   - [Base64 Serialization]()
   - [Persistent Data Container]()
-  - [Singular GUI](https://github.com/the-h-team/Labyrinth/wiki/MenuMan-GUI-Tutorial)
+  - [Singular GUI](https://github.com/the-h-team/Labyrinth/wiki/Singular-GUI)
   - [Applicable Data]()
   - [Economy Interface Wrapper]()
   - [Centered Cardinal Directions]()
