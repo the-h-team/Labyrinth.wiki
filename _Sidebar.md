@@ -18,6 +18,8 @@ _API Table of Contents_:
   - [Tab Completion Builder]()
   - [Paginated GUI]()
   - [Colored Component Builder]()
+  - [Custom Color Generation/Interfacing]()
+  - [Cuboid Generation/Interfacing]()
   - [File Manager]()
   - [Automatic Listener Pickup]()
   - [Shareable/Interactable GUI]()
