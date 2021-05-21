@@ -33,3 +33,5 @@ public class PlayerWrapperObject {
 
 }
 ```
+
+If you so choose you can provide your own economy wrapper using the provision abstraction. We simply register a service on start up.
