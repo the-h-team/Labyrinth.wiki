@@ -25,5 +25,4 @@ _API Table of Contents_:
   - [Shareable/Interactable GUI]()
   - [Cooldown Interface](https://github.com/the-h-team/Labyrinth/wiki/Cooldowns)
   - [Custom ID Generation](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive#2-regex-matching)
-  - [Unique ID Object]()
   - [Task Scheduling](https://github.com/the-h-team/Labyrinth/wiki/Task-Scheduling)
