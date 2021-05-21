@@ -16,7 +16,7 @@ _API Table of Contents_:
   - [Player/Console Message formatter]()
   - [Player Skull Finder]()
   - [Tab Completion Builder]()
-  - [Paginated GUI]()
+  - [Paginated GUI](https://github.com/the-h-team/Labyrinth/wiki/Paginated-GUI)
   - [Colored Component Builder]()
   - [Custom Color Generation/Interfacing]()
   - [Cuboid Generation/Interfacing]()
