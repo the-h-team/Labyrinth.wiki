@@ -44,6 +44,6 @@
 	}
 ```
 
-The above example will provide you with this layout.
+The above example will provide you with this layout. You only ever need to call the first page and internal programming will take care of taking players to next possible pages.
 
 ![](https://i.gyazo.com/b4a68a0c08d5a2e9e7baa066ec0cd1da.png)
