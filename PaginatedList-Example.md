@@ -24,21 +24,21 @@
 						toSend.add(component.textHoverable("", "&8« ", "You are on the first page already."));
 						toSend.add(component.textHoverable("&f<&7" + page + "&f/&7" + max + "&f>", "", ""));
 						toSend.add(component.execute(() -> t.get(next), component.textHoverable("", " &3»", "")));
-						p.spigot().sendMessage(toSend.toArray(new BaseComponent[0]));
+						msg.build(toSend.toArray(new BaseComponent[0]));
 						return;
 					}
 					if (page == max) {
 						toSend.add(component.execute(() -> t.get(last), component.textHoverable("", "&3« ", "")));
 						toSend.add(component.textHoverable("&f<&7" + page + "&f/&7" + max + "&f>", "", ""));
 						toSend.add(component.textHoverable("", " &8»", "You are already on the last page."));
-						p.spigot().sendMessage(toSend.toArray(new BaseComponent[0]));
+						msg.build(toSend.toArray(new BaseComponent[0]));
 						return;
 					}
 					if (next <= max) {
 						toSend.add(component.execute(() -> t.get(last), component.textHoverable("", "&3« ", "")));
 						toSend.add(component.textHoverable("&f<&7" + page + "&f/&7" + max + "&f>", "", ""));
 						toSend.add(component.execute(() -> t.get(next), component.textHoverable("", " &3»", "")));
-						p.spigot().sendMessage(toSend.toArray(new BaseComponent[0]));
+						msg.build(toSend.toArray(new BaseComponent[0]));
 					}
 				}).decorate((pagination, player, page, max, placement) -> msg.send("&7#&f" + placement + " &6" + player.getName() + " &f&l: &e" + new Date(player.getLastPlayed()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().toString())).get(1);
 	}
