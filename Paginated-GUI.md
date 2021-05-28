@@ -8,7 +8,7 @@
                 .setAlreadyFirst("Hi no!")
                 .setAlreadyLast("Low no")
                 .setTitle("Hello")
-                .setSize(InventoryRows.THREE)
+                .setSize(InventoryRows.SIX)
                 .setNavigationLeft(Items.getItem(Material.HEART_OF_THE_SEA, "&4Left"), 21, PaginatedClickAction::sync)
                 .setNavigationBack(Items.getItem(Material.BARRIER, "&4Close"), 22, click -> {
                     click.getPlayer().closeInventory();
