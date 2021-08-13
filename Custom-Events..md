@@ -2,6 +2,9 @@
 
 ### Listening to events.
 ```JAVA
+Vent.register(Plugin plugin, Object listener);
+```
+```JAVA
 public class TestListener {
 
 	private final String[] list = new String[]{"Hempfest", "Boops", "Beeps"};
