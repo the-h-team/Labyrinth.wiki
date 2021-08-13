@@ -7,7 +7,8 @@ Code:
 ```JAVA
 String location = "My_Key";
 FileConfiguration c = getConfig();
-CustomHead.Manager.newLoader(c).look(location).complete();
+CustomHeadLoader loader = CustomHead.Manager.newLoader(c).look(location);
+CustomHead.Manager.load(loader);
 ```
 File:
 ```YAML
