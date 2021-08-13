@@ -1,4 +1,5 @@
 # About
+Our end goal is to have thousands of pre loaded heads in cache and ready for you to use, in the mean time we have various ways you can go about retrieving any player-head you want.
 
 ### Loading databases from yaml.
 
