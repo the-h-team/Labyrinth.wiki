@@ -61,3 +61,7 @@ Vent.subscribe(sub);
 Creating events is simple and only requires an extension of the Vent object itself in order to be called.
 ```JAVA
 ```
+
+### Calling events.
+```JAVA
+```
