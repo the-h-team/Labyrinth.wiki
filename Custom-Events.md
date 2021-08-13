@@ -1,6 +1,7 @@
 # About
 
 ### Listening to events.
+You have options on how you wish to listen to labyrinth events. You can create the formal listener with events you wish to edit...
 ```JAVA
 Vent.register(Plugin plugin, Object listener);
 ```
@@ -45,7 +46,17 @@ public class TestListener {
 
 }
 ```
+Or you can take the on the fly route with Subscriptions:
+```JAVA
+Vent.Subscription.Builder.target(DefaultEvent.Join.class).assign(Vent.Priority.HIGH).from(Plugin plugin).use((event, subscription) -> {}).finish();
+
+Subscription<DefaultEvent.Join> sub = new Vent.Subscription(DefaultEvent.Join.class, Plugin plugin, Vent.Priority.HIGH, (event, subscription) -> {});
+
+Vent.subscribe(sub);
+
+```
 
 ### Creating events.
+Creating events is simple and only requires an extension of the Vent object itself in order to be called.
 ```JAVA
 ```
