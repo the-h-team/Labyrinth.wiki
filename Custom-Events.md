@@ -1,4 +1,5 @@
 # About
+Labyrinth provides you with an honest and true custom event system with subscription modularity and event handling.
 
 ### Listening to events.
 You have options on how you wish to listen to labyrinth events. You can create the formal listener with events you wish to edit...
