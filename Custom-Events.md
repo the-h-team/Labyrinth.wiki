@@ -60,8 +60,29 @@ Vent.subscribe(sub);
 ### Creating events.
 Creating events is simple and only requires an extension of the Vent object itself in order to be called.
 ```JAVA
+public class PlayerTestEvent extends Vent {
+
+	private final Player p;
+
+	public PlayerTestEvent(Player p) {
+		super(false);
+		this.p = p;
+	}
+
+	public Player getPlayer() {
+		return p;
+	}
+
+	
+}
 ```
 
 ### Calling events.
 ```JAVA
+		PlayerTestEvent event = new Vent.Call<>(new PlayerTestEvent(player)).run();
+
+		if (!event.isCancelled()) {
+			// do stuff.
+		}
+
 ```
