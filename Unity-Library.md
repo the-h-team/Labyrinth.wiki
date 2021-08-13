@@ -79,8 +79,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 				.setStock(i -> i.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).build()).setSlot(0).setClick(c -> {
 					c.setCancelled(true);
 					c.setHotbarAllowed(false);
-				})))
-				.orGet(me -> me instanceof PrintableMenu && me.getKey().isPresent() && me.getKey().get().equals("test"))
+				}))).build()
 				.addAction(click -> {
 					click.setCancelled(true);
 					click.setHotbarAllowed(false);
