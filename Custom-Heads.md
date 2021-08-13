@@ -40,7 +40,7 @@ My_Key:
 
 ### Grabbing heads
 
-Getting heads is easy! All you need is either a uuid or playername and you're golden! As long as they're a valid mojang player you can grab the head of any one regardless of if they have ever joined your server or not! You can optionally provide base64 values with ```CustomHeadLoder.provide(String)``` but as before mentioned having the player tag information does all of the work for you!
+Getting heads is easy! All you need is either a uuid or playername and you're golden! As long as they're a valid mojang player you can grab the head of anyone regardless of if they have ever joined your server or not! You can optionally provide base64 values with ```CustomHeadLoder.provide(String)``` but as before mentioned having the player tag information does all of the work for you!
 ```JAVA
 CustomHead.Manager.get(String name); // = CustomHead obj
 CustomHead.Manager.get(UUID id); // = CustomHead obj
