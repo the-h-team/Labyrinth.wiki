@@ -1,6 +1,6 @@
 _API Table of Contents_:
 -- 
-* ### Spigot
+* ### Common Utilities
   - [AFK Player Utility](https://github.com/the-h-team/Labyrinth/wiki/Have-i-been-gone-long-enough%3F)
   - [Command Builder](https://github.com/the-h-team/Labyrinth/wiki/Commands)
   - [Command Utility](https://github.com/the-h-team/Labyrinth/wiki/Commands)
@@ -10,7 +10,7 @@ _API Table of Contents_:
   - [Custom Gradient Color Interface](https://github.com/the-h-team/Labyrinth/wiki/Custom-Gradients)
   - [Custom ID Generation](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive#2-regex-matching)
   - [Directional Enumeration](https://github.com/the-h-team/Labyrinth/wiki/Directional-Enumeration)
-  - [Economy Interface Wrapper]()
+  - [Economy Interface Wrapper](https://github.com/the-h-team/Labyrinth/wiki/Economy-Bridge)
   - [Entity Creation Tools]()
   - [File Management]()
   - [Item Recipe Builder]()
@@ -25,7 +25,7 @@ _API Table of Contents_:
   - [Template Creation]()
   - [TextComponent Builder]()
   - [Vault Permission Interface Wrapper]()
-* ### Library
+* ### General-Purpose Utilities
   - [Applicable Data]()
   - [Annotation Discovery]()
   - [Base64 Serialization]()
