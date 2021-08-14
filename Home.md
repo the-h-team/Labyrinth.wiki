@@ -5,7 +5,7 @@ Welcome to the Labyrinth wiki!
 _API Table of Contents_:
 -- 
 * ### Spigot
-  - [AFK Player Utility]()
+  - [AFK Player Utility](https://github.com/the-h-team/Labyrinth/wiki/Have-i-been-gone-long-enough%3F)
   - [Command Builder]()
   - [Command Utility]()
   - [Complete GUI Builder](https://github.com/the-h-team/Labyrinth/wiki/Unity-Library)
