@@ -1,6 +1,6 @@
 # About
 Each menu can be configured with different properties making the menu work how you need it to.
-Read the javadoc for further explanation on what certain properties do.
+Read the unity javadoc for further explanation on what certain properties do.
 
 
 ## Menu Types
