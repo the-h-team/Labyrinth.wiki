@@ -85,6 +85,6 @@ Now we just call this on our server join!
 ```JAVA
 @Subscribe
 private void onJoin(DefaultEvent.Join e) {
-getAFK(e.getPlayer());
+  getAFK(e.getPlayer());
 }
 ```
