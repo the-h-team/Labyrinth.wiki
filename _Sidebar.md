@@ -9,7 +9,7 @@ _API Table of Contents_:
   - [Cooldown Abstraction](https://github.com/the-h-team/Labyrinth/wiki/Cooldowns)
   - [Custom Gradient Color Interface](https://github.com/the-h-team/Labyrinth/wiki/Custom-Gradients)
   - [Custom ID Generation](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive#2-regex-matching)
-  - [Directional Enumeration]()
+  - [Directional Enumeration](https://github.com/the-h-team/Labyrinth/wiki/Directional-Enumeration)
   - [Economy Interface Wrapper]()
   - [Entity Creation Tools]()
   - [File Management]()
