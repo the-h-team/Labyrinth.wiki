@@ -3,8 +3,9 @@ Each menu can be configured with different properties making the menu work how y
 Read the javadoc for further explanation on what certain properties do.
 
 
+## Menu Types
 
-### Pagination
+#### Pagination
 The below example paginates the head database of labyrinth.
 Building a paginated menu can be accomplished in ***3*** easy steps after customization you just need to specify:
 
@@ -51,7 +52,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 		m.open(e.getPlayer());
 ```
 
-### Singular
+#### Singular
 
 ```JAVA
 		Menu m = MenuType.SINGULAR.build()
@@ -69,7 +70,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 		m.open(e.getPlayer());
 ```
 
-### Printable
+#### Printable
 
 ```JAVA
 		Menu m = MenuType.PRINTABLE.build()
@@ -89,6 +90,101 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 					}
 
 				});
+
+		m.open(e.getPlayer());
+```
+
+## Menu Elements
+
+#### Custom ItemElement's
+You have the option to attach data to item element's in more than one way! Most elements within a labyrinth Menu will be an inheritance of Menu.Element<T, V> excluding Menu itself but itemelements all the same allow you to attach child components to their individual containers.
+
+See this example:
+```JAVA
+public class TestItem extends ItemElement<String> {
+
+	private final ItemStack realItem;
+
+	public TestItem() {
+		super("Hello world!");// This is our data of choice, a simple string, but it can be whatever you need to attach!
+		// Our dummy item, we're making our item inheritance here un-modifiable!
+		setElement(new ItemStack(Material.DIRT));
+		this.realItem = Items.edit(e -> e.setType(Material.CLOCK).setTitle("&6Bing").build());
+	}
+
+	@Override
+	public @NotNull ItemStack getElement() {
+		return realItem;
+	}
+
+	@Override
+	public Optional<Integer> getSlot() {
+		return Optional.of(2);
+	}
+}
+```
+Then to add it to your menu its as simple as:
+```JAVA
+	TestItem item = new TestItem();
+	
+	Menu m = MenuType.SINGULAR.build()
+			.setTitle("&6&lHeads {0}/{1}")
+			.setSize(Menu.Rows.ONE)
+			.setHost(pl).setKey("test")
+			.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
+			.setStock(i -> i.addItem(item).setClick(c -> {
+				c.setCancelled(true);
+				c.setHotbarAllowed(false);
+				c.getElement().sendMessage("You clicked on test!");
+			})))
+			.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
+
+		m.open(e.getPlayer());
+```
+
+Adding your OWN Menu.Elements to either a Menu or Menu.Element is just as easy:
+```JAVA
+public class TestElement extends Menu.Element<String, Integer>{
+	@Override
+	public String getElement() {
+		return "Hello world!";
+	}
+
+	@Override
+	public Integer getAttachment() {
+		return 420;
+	}
+}
+```
+Now from here as mentioned before we can add this element to any of the following: [Menu, Menu.Element] and pretty much most menu functions are elements :) have fun!
+```JAVA
+		TestItem item = new TestItem();
+		
+		TestElement element = new TestElement();
+		
+		Menu m = MenuType.SINGULAR.build()
+				.setTitle("&6&lHeads {0}/{1}")
+				.setSize(Menu.Rows.ONE)
+				.setHost(pl).setKey("test")
+				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
+				.setStock(i -> {
+
+					// We can add our element to our ItemElement
+					item.addElement(element);
+					
+					i.addItem(item).setClick(c -> {
+						c.setCancelled(true);
+						c.setHotbarAllowed(false);
+						c.getElement().sendMessage("You clicked on test!");
+					});
+					// We can add our element to our InventoryElement
+					i.addElement(element);
+					
+				})
+			.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
+		
+		// We can add our element to our Menu itself!
+		m.addElement(element);
 
 		m.open(e.getPlayer());
 ```
