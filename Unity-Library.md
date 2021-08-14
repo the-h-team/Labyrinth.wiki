@@ -126,20 +126,14 @@ public class TestItem extends ItemElement<String> {
 Then to add it to your menu its as simple as:
 ```JAVA
 	TestItem item = new TestItem();
-	
-	Menu m = MenuType.SINGULAR.build()
-			.setTitle("&6&lHeads {0}/{1}")
-			.setSize(Menu.Rows.ONE)
-			.setHost(pl).setKey("test")
-			.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
-			.setStock(i -> i.addItem(item).setClick(c -> {
-				c.setCancelled(true);
-				c.setHotbarAllowed(false);
-				c.getElement().sendMessage("You clicked on test!");
-			})))
-			.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 
-		m.open(e.getPlayer());
+		Menu m = MenuType.SINGULAR.build()
+				.setTitle("&6&lHeads {0}/{1}")
+				.setSize(Menu.Rows.ONE)
+				.setHost(pl).setKey("test")
+				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
+				.setStock(i -> i.addItem(item))
+			.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 ```
 
 Adding your OWN Menu.Elements to either a Menu or Menu.Element is just as easy:
