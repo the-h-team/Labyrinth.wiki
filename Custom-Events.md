@@ -12,7 +12,7 @@ public class TestListener {
 	private final String[] list = new String[]{"Hempfest", "Boops", "Beeps"};
 
 	@Subscribe(priority = Vent.Priority.HIGH)
-	private void onJoin(DefaultEvent.Join e) {
+	public void onJoin(DefaultEvent.Join e) {
 		Player p = e.getPlayer();
 		if (Arrays.stream(list).noneMatch(s -> p.getName().equals(s))) {
 			e.setCancelled(true);
@@ -21,7 +21,7 @@ public class TestListener {
 	}
 
 	@Subscribe
-	private void onCommunicate(DefaultEvent.Communication e) {
+	public void onCommunicate(DefaultEvent.Communication e) {
 		DefaultEvent.Communication.Type type = e.getCommunicationType();
 		Player p = e.getPlayer();
 		switch (type) {
