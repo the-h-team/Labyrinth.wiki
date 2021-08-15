@@ -1,5 +1,5 @@
 # About
-Each menu can be configured with different properties making the menu work how you need it to.
+Each menu can be configured with different properties making the menu work how you need it to, the ```#join()``` method creates a new instance within the builder and the ```#orGet(Preficate<Menu>)``` method returns a new instance if the specified target is non existent. 
 Read the unity javadoc for further explanation on what certain properties do.
 
 
