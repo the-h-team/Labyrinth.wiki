@@ -17,7 +17,7 @@ _API Table of Contents_:
   - [Economy Interface Wrapper](https://github.com/the-h-team/Labyrinth/wiki/Economy-Bridge)
   - [Entity Creation Tools](https://github.com/the-h-team/Labyrinth/wiki/Entity-Creation)
   - [File Management]()
-  - [Item Recipe Builder]()
+  - [Item Recipe Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-Recipe-Builder)
   - [Item Modification Builder]()
   - [Legacy Safe NamespacedKey]()
   - [Listing Collections](https://github.com/the-h-team/Labyrinth/wiki/PaginatedList-Example)
