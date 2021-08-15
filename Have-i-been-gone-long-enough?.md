@@ -9,7 +9,7 @@ All we do is simply check if the player already has an AFK impl cached, if not l
 			return AFK.get(player);
 		}
 		return AFK.Initializer.use(player)
-				.next(LabyrinthProvider.getInstance().getPluginInstance())
+				.next(Plugin)
 				.next((e, subscription) -> {
 					Player p = e.getAfk().getPlayer();
 					switch (e.getStatus()) {
@@ -84,7 +84,7 @@ All we do is simply check if the player already has an AFK impl cached, if not l
 Now we just call this on our server join!
 ```JAVA
 @Subscribe
-private void onJoin(DefaultEvent.Join e) {
+public void onJoin(DefaultEvent.Join e) {
   getAFK(e.getPlayer());
 }
 ```
