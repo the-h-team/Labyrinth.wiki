@@ -136,6 +136,7 @@ Then to add it to your menu its as simple as:
 			.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 ```
 
+#### Custom elements. 
 Adding your OWN Menu.Elements to either a Menu or Menu.Element is just as easy:
 ```JAVA
 public class TestElement extends Menu.Element<String, Integer>{
