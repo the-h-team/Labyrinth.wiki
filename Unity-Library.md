@@ -47,9 +47,9 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 						it.setItem(SkullType.ARROW_BLUE_RIGHT.get())
 								.setTitle("&eLogs")
 								.setLore("========",
-										"Test text.",
-										"Hello world.",
-										"========")
+									"Test text.",
+									"Hello world.",
+									"========")
 								.build())
 						.setSlot(4)
 						.setClick(click -> {
