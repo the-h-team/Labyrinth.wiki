@@ -39,7 +39,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 
 ```JAVA
 		SingularMenu m = MenuType.SINGULAR.build()
-				.setTitle("&6&lHeads")
+				.setTitle("&6&lMenu")
 				.setSize(Menu.Rows.ONE)
 				.setHost(Plugin).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
