@@ -43,15 +43,36 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 				.setSize(Menu.Rows.ONE)
 				.setHost(Plugin).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
-				.setStock(i -> i.addItem(new ListElement<>(CustomHead.Manager.getHeads()).setLimit(2).setPopulate((value, element) -> {
-					element.setElement(value.get());
-					element.setElement(edit -> edit.setTitle(value.name()).build());
-					element.setClick(c -> {
-						c.setCancelled(true);
-						c.setHotbarAllowed(false);
-					});
-				})).addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).setTitle("&5Next").build()).setType(ItemElement.ControlType.BUTTON_NEXT).setSlot(4))
-						.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_LEFT.get()).setTitle("&5Previous").build()).setType(ItemElement.ControlType.BUTTON_BACK).setSlot(3)))
+				.setStock(i -> i.addItem(b -> b.setElement(it ->
+						it.setItem(SkullType.ARROW_BLUE_RIGHT.get())
+								.setTitle("&eLogs")
+								.setLore("========",
+										"Test text.",
+										"Hello world.",
+										"========")
+								.build())
+						.setSlot(4)
+						.setClick(click -> {
+							click.setCancelled(true);
+
+							Player p = click.getElement();
+							// Menu#open(p); <- open our menu
+							
+						}))
+						.addItem(b -> b.setElement(it ->
+								it.setItem(SkullType.ARROW_BLUE_LEFT.get())
+										.setTitle("&5Players")
+										.addEnchantment(Enchantment.ARROW_DAMAGE, 1000)
+										.setFlags(ItemFlag.HIDE_ENCHANTS)
+										.build())
+								.setSlot(3)
+								.setClick(click -> {
+									click.setCancelled(true);
+
+									Player p = click.getElement();
+									// Menu#open(p); <- open our menu
+									
+								})))
 				.orGet(me -> me instanceof PaginatedMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 
 		m.open(e.getPlayer());
