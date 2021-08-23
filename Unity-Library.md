@@ -73,7 +73,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 									// Menu#open(p); <- open our menu
 									
 								})))
-				.orGet(me -> me instanceof PaginatedMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
+				.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 
 		m.open(e.getPlayer());
 ```
