@@ -19,7 +19,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 				PaginatedMenu m = MenuType.PAGINATED.build()
 				.setTitle("&6&lHeads {0}/{1}")
 				.setSize(Menu.Rows.ONE)
-				.setHost(LabyrinthProvider.instance.getPluginInstance()).setKey("test")
+				.setHost(Plugin).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
 				.setStock(i -> i.addItem(new ListElement<>(CustomHead.Manager.getHeads()).setLimit(2).setPopulate((value, element) -> {
 					element.setElement(value.get());
@@ -41,7 +41,7 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 		SingularMenu m = MenuType.SINGULAR.build()
 				.setTitle("&6&lHeads")
 				.setSize(Menu.Rows.ONE)
-				.setHost(LabyrinthProvider.instance.getPluginInstance()).setKey("test")
+				.setHost(Plugin).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
 				.setStock(i -> i.addItem(new ListElement<>(CustomHead.Manager.getHeads()).setLimit(2).setPopulate((value, element) -> {
 					element.setElement(value.get());
