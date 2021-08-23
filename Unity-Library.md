@@ -16,10 +16,10 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 **3.** A consumer in the event of a successful page turn 
 
 ```JAVA
-		Menu m = MenuType.PAGINATED.build()
+				PaginatedMenu m = MenuType.PAGINATED.build()
 				.setTitle("&6&lHeads {0}/{1}")
 				.setSize(Menu.Rows.ONE)
-				.setHost(pl).setKey("test")
+				.setHost(LabyrinthProvider.instance.getPluginInstance()).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
 				.setStock(i -> i.addItem(new ListElement<>(CustomHead.Manager.getHeads()).setLimit(2).setPopulate((value, element) -> {
 					element.setElement(value.get());
@@ -28,25 +28,8 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 						c.setCancelled(true);
 						c.setHotbarAllowed(false);
 					});
-				})).addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).setTitle("&5Next").build()).setNavigation(ItemElement.Navigation.Next).setSlot(4).setClick(c -> {
-					c.setCancelled(true);
-					c.setHotbarAllowed(false);
-					c.setConsumer((p, success) -> {
-						if (success) {
-							i.open(p);
-						}
-					});
-
-				})).addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_LEFT.get()).setTitle("&5Previous").build()).setNavigation(ItemElement.Navigation.Previous).setSlot(3).setClick(c -> {
-					c.setCancelled(true);
-					c.setHotbarAllowed(false);
-					c.setConsumer((p, success) -> {
-						if (success) {
-							i.open(p);
-						}
-					});
-
-				})))
+				})).addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).setTitle("&5Next").build()).setType(ItemElement.ControlType.BUTTON_NEXT).setSlot(4))
+						.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_LEFT.get()).setTitle("&5Previous").build()).setType(ItemElement.ControlType.BUTTON_BACK).setSlot(3)))
 				.orGet(me -> me instanceof PaginatedMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 
 		m.open(e.getPlayer());
@@ -55,17 +38,21 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 #### Singular
 
 ```JAVA
-		Menu m = MenuType.SINGULAR.build()
-				.setTitle("&6&lHeads {0}/{1}")
+		SingularMenu m = MenuType.SINGULAR.build()
+				.setTitle("&6&lHeads")
 				.setSize(Menu.Rows.ONE)
-				.setHost(pl).setKey("test")
+				.setHost(LabyrinthProvider.instance.getPluginInstance()).setKey("test")
 				.setProperty(Menu.Property.CACHEABLE, Menu.Property.RECURSIVE)
-				.setStock(i -> i.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).setTitle("&3Test").build()).setSlot(0).setClick(c -> {
-					c.setCancelled(true);
-					c.setHotbarAllowed(false);
-					c.getElement().sendMessage("You clicked on test!");
-				})))
-				.orGet(me -> me instanceof SingularMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
+				.setStock(i -> i.addItem(new ListElement<>(CustomHead.Manager.getHeads()).setLimit(2).setPopulate((value, element) -> {
+					element.setElement(value.get());
+					element.setElement(edit -> edit.setTitle(value.name()).build());
+					element.setClick(c -> {
+						c.setCancelled(true);
+						c.setHotbarAllowed(false);
+					});
+				})).addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).setTitle("&5Next").build()).setType(ItemElement.ControlType.BUTTON_NEXT).setSlot(4))
+						.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_LEFT.get()).setTitle("&5Previous").build()).setType(ItemElement.ControlType.BUTTON_BACK).setSlot(3)))
+				.orGet(me -> me instanceof PaginatedMenu && me.getKey().isPresent() && me.getKey().get().equals("test"));
 
 		m.open(e.getPlayer());
 ```
@@ -73,14 +60,14 @@ Building a paginated menu can be accomplished in ***3*** easy steps after custom
 #### Printable
 
 ```JAVA
-		Menu m = MenuType.PRINTABLE.build()
+	PrintableMenu m = MenuType.PRINTABLE.build()
 				.setTitle("&6&lPrinter")
 				.setSize(Menu.Rows.ONE)
-				.setHost(pl).setKey("test")
+				.setHost(Plugin).setKey("test")
 				.setStock(i -> i.addItem(b -> b.setElement(it -> it.setItem(SkullType.ARROW_BLUE_RIGHT.get()).build()).setSlot(0).setClick(c -> {
 					c.setCancelled(true);
 					c.setHotbarAllowed(false);
-				}))).build()
+				}))).join()
 				.addAction(click -> {
 					click.setCancelled(true);
 					click.setHotbarAllowed(false);
