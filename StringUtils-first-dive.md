@@ -160,4 +160,35 @@ public abstract class CustomID {
 }
 ```
 
+## **Namespaces**
+
+MC version prior to 1.12 dont have namespaced key's??? Oh well, labyrinth's got your back. Completely compatible and used with our legacy safe persistent data container edit in Item.Edit
+
+```JAVA
+		private final PersistentDataContainer container;
+
+		public Impl(PersistentDataContainer container) {
+			this.container = container;
+		}
+
+		@Override
+		public <T, Z> void set(@NotNull NamespacedKey key, @NotNull PersistentDataType<T, Z> type, @NotNull Z value) {
+			final org.bukkit.NamespacedKey k = new org.bukkit.NamespacedKey(key.getNamespace(), key.getKey());
+			container.set(k, type, value);
+		}
+
+		@Override
+		public <T, Z> boolean has(@NotNull NamespacedKey key, @NotNull PersistentDataType<T, Z> type) {
+			final org.bukkit.NamespacedKey k = new org.bukkit.NamespacedKey(key.getNamespace(), key.getKey());
+			return container.has(k, type);
+		}
+
+		@Override
+		public <T, Z> @Nullable Z get(@NotNull NamespacedKey key, @NotNull PersistentDataType<T, Z> type) {
+			final org.bukkit.NamespacedKey k = new org.bukkit.NamespacedKey(key.getNamespace(), key.getKey());
+			return container.get(k, type);
+		}
+```
+
+
 ---
