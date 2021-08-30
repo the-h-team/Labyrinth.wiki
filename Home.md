@@ -18,7 +18,7 @@ _API Table of Contents_:
   - [Entity Creation Tools](https://github.com/the-h-team/Labyrinth/wiki/Entity-Creation)
   - [File Management]()
   - [Item Recipe Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-Recipe-Builder)
-  - [Item Modification Builder]()
+  - [Item Modification Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-modification)
   - [Legacy Safe NamespacedKey]()
   - [Listing Collections](https://github.com/the-h-team/Labyrinth/wiki/PaginatedList-Example)
   - [Material Matcher]()
