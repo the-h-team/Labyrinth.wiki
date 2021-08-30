@@ -15,7 +15,7 @@ _API Table of Contents_:
   - [File Management]()
   - [Item Recipe Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-Recipe-Builder)
   - [Item Modification Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-modification)
-  - [Legacy Safe NamespacedKey]()
+  - [Legacy Safe NamespacedKey](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive#namespaces)
   - [Listing Collections](https://github.com/the-h-team/Labyrinth/wiki/PaginatedList-Example)
   - [Material Matcher]()
   - [Message Formatter]()
