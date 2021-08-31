@@ -18,3 +18,10 @@ String wrapped = DefaultColor.GALAXY.context(context).translate();
 ```
 
 Our text is now wrapped in our color selection.
+
+## **Custom Colors**
+Every GradientColor is an inherent sub type of CustomColor.
+You have easy access to the creation of custom colors through the constructor of a GradientColor or the StringUtils class
+```JAVA
+String colored = StringUtils.use("Hello Jim.").gradient("HEX1", "HEX2").translate();
+``` 
