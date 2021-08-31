@@ -37,7 +37,7 @@ You can copy files you need from input streams, then specify output file locatio
 public void onEnable() {
 
 File test = new File("My/Directory");
-FileManager manager = files.find("Test");
+FileManager manager = files.find("Test", "My/Directory");
 if (!manager.exists()) {
     InputStream stream = getResource("Test.yml");
     files.copyYML(stream, test);
