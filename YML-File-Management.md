@@ -30,3 +30,18 @@ Now accessing objects from the file is as easy as:
 ItemStack item = manager.readValue(file -> (ItemStack)file.get("my-item"));
 String test = manager.readValue(file -> file.getString("my-key"));
 ```
+
+## **Copying files**
+You can copy files you need from input streams, then specify output file locations.
+```JAVA
+public void onEnable() {
+
+File test = new File("My/Directory");
+FileManager manager = files.find("Test");
+if (!manager.exists()) {
+    InputStream stream = getResource("Test.yml");
+    files.copyYML(stream, test);
+}
+
+}
+```
