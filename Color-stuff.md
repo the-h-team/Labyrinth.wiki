@@ -1,3 +1,6 @@
+
+`Labyrinth has the ability to create gradient colors. This in the scheme of things means that we also fully support hexadecimal. Note that hex utility will only work in versions marked new such as (1.16, 1.17+)`
+
 ## **Default Colors**
 You can find a small amount of native colors from the common module of laby.
 ```JAVA
