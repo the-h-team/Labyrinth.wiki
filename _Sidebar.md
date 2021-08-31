@@ -29,6 +29,7 @@ _API Table of Contents_:
   - [Applicable Data]()
   - [Annotation Discovery]()
   - [Base64 Serialization]()
+  - [Color Creation]()
   - [Cuboid Generation]()
   - [Custom Event Abstraction & Listening](https://github.com/the-h-team/Labyrinth/wiki/Custom-Events)
   - [List Formatting Utility]()
