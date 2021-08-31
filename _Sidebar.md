@@ -22,7 +22,7 @@ _API Table of Contents_:
   - [String Utility](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive)
   - [Tab Completion Builder]()
   - [Task Scheduling](https://github.com/the-h-team/Labyrinth/wiki/Task-Scheduling)
-  - [Template Creation]()
+  - [Template Creation](https://github.com/the-h-team/Templates/wiki)
   - [TextComponent Builder]()
   - [Vault Permission Interface Wrapper]()
 * ### General-Purpose Utilities
