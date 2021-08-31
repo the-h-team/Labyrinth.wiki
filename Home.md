@@ -16,7 +16,7 @@ _API Table of Contents_:
   - [Directional Enumeration](https://github.com/the-h-team/Labyrinth/wiki/Directional-Enumeration)
   - [Economy Interface Wrapper](https://github.com/the-h-team/Labyrinth/wiki/Economy-Bridge)
   - [Entity Creation Tools](https://github.com/the-h-team/Labyrinth/wiki/Entity-Creation)
-  - [File Management]()
+  - [File Management](https://github.com/the-h-team/Labyrinth/wiki/YML-File-Management)
   - [Item Recipe Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-Recipe-Builder)
   - [Item Modification Builder](https://github.com/the-h-team/Labyrinth/wiki/Item-modification)
   - [Legacy Safe NamespacedKey](https://github.com/the-h-team/Labyrinth/wiki/StringUtils-first-dive#namespaces)
