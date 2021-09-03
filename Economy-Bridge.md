@@ -1,4 +1,4 @@
-#### The connection between the economy.
+#### The connection for the interfaces.
 
 Get the bridge instance:
 ```JAVA
@@ -6,82 +6,40 @@ Get the bridge instance:
 ```
 
 
-Get a player's balance:
-```JAVA
-	public Optional<Double> balance(OfflinePlayer p);
-```
-Get a player's balance in a specific world:
-```JAVA
+### Wrapping both VaultEco & EnterpriseEco support.
+#### *(AdvancedEco has highest priority only if validated)*
+---
 
-	public Optional<Double> balance(OfflinePlayer p, String world);
 ```
-Check if a player has a specific amount of money in their wallet:
-```JAVA
+As you can see below its simply a wrapper forming around both vault and our own interface. 
+It accepts the use of multi world and has account support aswell.
+```
 
-	public Optional<Boolean> has(BigDecimal amount, OfflinePlayer p);
-```
-Check if a player has a specific amount of money in their wallet in a specific world:
 ```JAVA
+public class PlayerWrapperObject {
 
-	public Optional<Boolean> has(BigDecimal amount, OfflinePlayer p, String world);
-```
-Attempt depositing a specific amount into a player's wallet:
-```JAVA
+	private final OfflinePlayer player;
+	private final EconomyProvision provision;
 
-	public Optional<Boolean> deposit(BigDecimal amount, OfflinePlayer p);
-```
-Attempt depositing a specific amount into a player's wallet in a specific world:
-```JAVA
+	public PlayerWrapperObject(OfflinePlayer op) {
+		this.player = op;
+		this.provision = EconomyProvision.getInstance();
+	}
 
-	public Optional<Boolean> deposit(BigDecimal amount, OfflinePlayer p, String world);
-```
-Attempt withdrawing a specific amount from a player's wallet:
-```JAVA
+	public boolean has(double amount) {
+		return provision.has(BigDecimal.valueOf(amount), player).orElse(false);
+	}
 
-	public Optional<Boolean> withdraw(BigDecimal amount, OfflinePlayer p);
-```
-Attempt withdrawing a specific amount from a player's wallet in a specific world:
-```JAVA
+	public boolean deposit(double amount) {
+		return provision.deposit(BigDecimal.valueOf(amount), player).orElse(false);
+	}
 
-	public Optional<Boolean> withdraw(BigDecimal amount, OfflinePlayer p, String world);
-```
-Attempt getting the player's bank account balance:
-```JAVA
+	public boolean withdraw(double amount) {
+		return provision.withdraw(BigDecimal.valueOf(amount), player).orElse(false);
+	}
 
-	public Optional<Double> accountBalance(OfflinePlayer p);
-```
-Attempt getting the player's bank account balance in a specific world:
-```JAVA
 
-	public Optional<Double> accountBalance(OfflinePlayer p, String world);
+}
 ```
-Attempt checking if a player has a specific amount of money in their bank account:
-```JAVA
 
-	public Optional<Boolean> accountHas(BigDecimal amount, OfflinePlayer p);
-```
-Attempt checking if a player has a specific amount of money in their bank account in a specific world:
-```JAVA
-
-	public Optional<Boolean> accountHas(BigDecimal amount, OfflinePlayer p, String world);
-```
-Attempt depositing money into the players bank account:
-```JAVA
-
-	public Optional<Boolean> depositAccount(BigDecimal amount, OfflinePlayer p);
-```
-Attempt depositing money into the players bank account in a specific world:
-```JAVA
-
-	public Optional<Boolean> depositAccount(BigDecimal amount, OfflinePlayer p, String world);
-```
-Attempt withdrawing money from the players bank account:
-```JAVA
-
-	public Optional<Boolean> withdrawAccount(BigDecimal amount, OfflinePlayer p);
-```
-Attempt withdrawing money from the players bank account in a specific world:
-```JAVA
-
-	public Optional<Boolean> withdrawAccount(BigDecimal amount, OfflinePlayer p, String world);
-```
+If you so choose you can provide your own economy wrapper using the provision abstraction. We simply register a service on start up.
