@@ -1,5 +1,5 @@
 # About
-###### Labyrinth provides you with an honest and true custom event system with subscription modularity and event handling. No parent interface required for listeners, and less restriction to static methods!
+Labyrinth provides you with an honest and true custom event system with subscription modularity and event handling. No parent interface required for listeners, and less restriction to static methods!
 
 ## Listening to events
 #### The @Subscribe annotation
