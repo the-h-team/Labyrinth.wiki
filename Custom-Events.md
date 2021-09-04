@@ -71,7 +71,7 @@ public class TestListener {
 	}
 }
 ```
-#### Registering listeners
+### Registering listeners
 You have options on how you wish to listen to labyrinth events.
 You either can either use classes that hold the methods and register one or multiple instances. Be careful that you only should register one instance of every class with annotated static methods. The other option uses so-called subscriptions.
 
