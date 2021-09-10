@@ -58,7 +58,8 @@ if (!manager.getRoot().exists()) {
 Know how to parse your own data from an unprovided file type? No problem! Use our Configurable abstraction to delegate all the information!
 ```JAVA
 // use the optional to work with custom files.
-CustomFileOptional optional = files.check("test", null, MY_EXTENSION);
+FileExtension extension = MY_EXTENSION;
+CustomFileOptional optional = files.check("test", null, extension);
 if (optional.isPresent()) {
 	// do stuff
 } else {
@@ -67,5 +68,5 @@ if (optional.isPresent()) {
 }
 
 // Or get right to the chase, if no configurable provider is found for the given extension provide one!
-FileManager manager = files.check("test", "My/Directory", MY_EXTENSION).orElse(Configurable);
+FileManager manager = files.check("test", "My/Directory", extension).orElse(Configurable);
 ```
