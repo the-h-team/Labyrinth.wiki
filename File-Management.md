@@ -67,5 +67,5 @@ if (optional.isPresent()) {
 }
 
 // Or get right to the chase, if no configurable provider is found for the given extension provide one!
-FileManager manager = files.check("Test", "My/Directory", MY_EXTENSION).orElse(Configurable);
+FileManager manager = files.check("test", "My/Directory", MY_EXTENSION).orElse(Configurable);
 ```
