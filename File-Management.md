@@ -40,6 +40,20 @@ Node key1 = start.getNode("key1");
 Object value1 = key1.get();
 ```
 
+Pre allocating value storage without direct writing can be accomplished using whats known as a `DataTable`
+It works by allowing you attach any value to any key you want without actually consuming the resources for the file write.
+
+Simply fill a data table:
+```JAVA
+DataTable table = DataTable.newTable();
+table.set("my.key", Object);
+```
+Once you have your data table ready to be written to your file, grab your manager instance and pass your table into the write method like so:
+```JAVA
+manager.write(table);
+```
+No further reloading/saving necessary all pre allocated data is now written directly to the file.
+
 ## **Copying files**
 You can copy files you need from input streams, then specify output file locations.
 ```JAVA
