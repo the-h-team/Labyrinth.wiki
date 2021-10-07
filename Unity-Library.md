@@ -7,13 +7,11 @@ Read the unity javadoc for further explanation on what certain properties do.
 
 #### Pagination
 The below example paginates the head database of labyrinth.
-Building a paginated menu can be accomplished in ***3*** easy steps after customization you just need to specify:
+Building a paginated menu can be accomplished in ***2*** easy steps after customization you just need to specify:
 
 **1.** A list element containing objects you wish to paginate 
 
 **2.** Navigation to let the menu know how to respond 
-
-**3.** A consumer in the event of a successful page turn 
 
 ```JAVA
 				PaginatedMenu m = MenuType.PAGINATED.build()
