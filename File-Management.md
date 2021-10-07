@@ -84,3 +84,52 @@ if (optional.isPresent()) {
 // Or get right to the chase, if no configurable provider is found for the given extension provide one!
 FileManager manager = files.check("test", "My/Directory", extension).orElse(Configurable);
 ```
+
+## Json Adapters
+You can write what we call "adapters" for custom data conversions to json.
+
+This is a required step if you plan on using the JSON file type provided by Labyrinth for your file management.
+
+To explain this we can simply take a look at the default provision for `org.bukkit.Location` through a json adapter.
+```JAVA
+@NodePointer("org.bukkit.Location")
+public final class LocationSerializable implements JsonAdapter<Location> {
+
+	@Override
+	public JsonElement write(Location l) {
+		JsonObject o = new JsonObject();
+		o.addProperty("x", l.getX());
+		o.addProperty("y", l.getY());
+		o.addProperty("z", l.getZ());
+		o.addProperty("yaw", l.getYaw());
+		o.addProperty("pitch", l.getPitch());
+		o.addProperty("world", l.getWorld().getName());
+		return o;
+	}
+
+	@Override
+	public Location read(Map<String, Object> o) {
+		String world;
+		double x, y, z;
+		float yaw, pitch;
+		world = (String) o.get("world");
+		x = (double) o.get("x");
+		y = (double) o.get("y");
+		z = (double) o.get("z");
+		yaw = (float) (double) o.get("yaw");
+		pitch = (float) (double) o.get("pitch");
+		return new Location(Bukkit.getWorld(world), x, y, z, yaw, pitch);
+	}
+
+	@Override
+	public Class<Location> getClassType() {
+		return Location.class;
+	}
+}
+```
+We have ourselves a `@NodePointer` that's responsible for telling a `MemorySpace` the type of object our keyed values represents, more informating regarding exacts on a node pointer can be found within the javadocs.
+
+As you can see the adapter contains three important things A conversion TO json method, a conversion FROM json method and the class reference of the object being translated.
+
+
+
