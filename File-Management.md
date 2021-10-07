@@ -41,7 +41,7 @@ Object value1 = key1.get();
 ```
 
 Pre allocating value storage without direct writing can be accomplished using whats known as a `DataTable`
-It works by allowing you attach any value to any key you want without actually consuming the resources for the file write.
+It works by allowing you to attach any value to any key you want without actually consuming the resources for the file write.
 
 Simply fill a data table:
 ```JAVA
