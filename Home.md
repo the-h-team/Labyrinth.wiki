@@ -27,7 +27,7 @@ _API Table of Contents_:
   - [Tab Completion Builder]()
   - [Task Scheduling](https://github.com/the-h-team/Labyrinth/wiki/Task-Scheduling)
   - [Template Creation](https://github.com/the-h-team/Templates/wiki)
-  - [TextComponent Builder]()
+  - [TextComponent Builder](https://github.com/the-h-team/Labyrinth/wiki/Messages)
   - [Vault Permission Interface Wrapper]()
 * ### General-Purpose Utilities
   - [Applicable Data]()
