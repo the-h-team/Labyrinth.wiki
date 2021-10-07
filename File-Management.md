@@ -131,5 +131,7 @@ We have ourselves a `@NodePointer` that's responsible for telling a `MemorySpace
 
 As you can see the adapter contains three important things A conversion TO json method, a conversion FROM json method and the class reference of the object being translated.
 
+Once you have your adapter made you can access it from anywhere using the utility static method `Configurable#getAdapter(Class<T>)`
+
 
 
