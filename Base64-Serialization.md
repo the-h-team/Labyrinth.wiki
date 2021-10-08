@@ -8,7 +8,7 @@ String serialized = new HFEncoded(yourObjectHere).serialize();
 
 ## From String
 ```JAVA
-Object o = new HFEncoded(yourStringHere).deserialize();
+Object o = new HFEncoded(yourStringHere).deserialized();
 
 int i = new HFEncoded(yourStringHere).deserialize(Integer.class);
 ```
