@@ -8,7 +8,7 @@ String serialized = new HFEncoded(yourObjectHere).serialize();
 
 ## From String
 ```JAVA
-Object o = new HFEncoded(yourStringHere).deserialized();
+Object o = new HFEncoded(yourStringHere).deserialized(); // throws exception.
 
-int i = new HFEncoded(yourStringHere).deserialize(Integer.class);
+int i = new HFEncoded(yourStringHere).deserialize(Integer.class); // exceptions handled internally.
 ```
