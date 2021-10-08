@@ -1,5 +1,5 @@
 Encrypt entire objects into singular strings with `HFEncoded`
-Anything object attempting encryption is expected to inherit java.io Serializable
+Anything attempting encryption is expected to inherit java.io Serializable
 
 ## To String
 ```JAVA
