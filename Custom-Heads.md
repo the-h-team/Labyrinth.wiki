@@ -6,7 +6,7 @@ Our end goal is to have thousands of pre loaded heads in cache and ready for you
 Code:
 ```JAVA
 String location = "My_Key";
-FileConfiguration c = getConfig();
+Configurable c = FileManager#getRoot();
 CustomHeadLoader loader = CustomHead.Manager.newLoader(c).look(location);
 CustomHead.Manager.load(loader);
 ```
