@@ -1,3 +1,5 @@
+*This section will soon be updated with the brand new AbstractPaginatedCollection object*
+
 ```JAVA
 	private PaginatedList<OfflinePlayer> getTestList(Player p) {
 		Message msg = Message.form(p);
