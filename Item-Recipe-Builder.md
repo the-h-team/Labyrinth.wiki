@@ -2,7 +2,7 @@
 Create your own custom craftable items with ease!
 
 #### Building
-Below is an example of building a test stick with test meta information.
+Below is an example of building a test stick with test meta information, within the recipe shaping section you'll notice two approaches to crafting, both approaches mirror each-other and therefore should not be used in parallel unless differential enough.
 
 ```JAVA
 		new Item()
