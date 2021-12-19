@@ -9,6 +9,10 @@ public void onEnable() {
 files = FileList.search(this);
 }
 
+public FileList getFileList() {
+return files;
+}
+
 ```
 
 ## **Creating a new file**
